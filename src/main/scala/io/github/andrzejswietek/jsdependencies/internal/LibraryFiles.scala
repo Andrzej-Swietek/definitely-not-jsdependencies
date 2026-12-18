@@ -2,6 +2,7 @@ package io.github.andrzejswietek.jsdependencies.internal
 
 import io.github.andrzejswietek.jsdependencies.core.{LibraryLocation, NativeLibrary}
 
+import java.nio.charset.StandardCharsets.UTF_8
 import java.nio.file.{Files, Path, StandardCopyOption}
 import java.util.zip.{CRC32, ZipEntry, ZipFile}
 import java.util.Arrays
@@ -22,8 +23,10 @@ private[jsdependencies] object LibraryFiles:
           .map(entry => copyUnlessIdentical(zip, entry, target))
       }.toEither.left.map(error => s"Cannot extract $entryName from $jar: $error").flatten
 
-  /** Joins the files in order, ending each with a newline. */
-  def concatenated(files: Seq[Path]): Array[Byte] = Array.concat(files.map(Files.readAllBytes(_) :+ '\n'.toByte)*)
+  /** Joins the files in order, following each with a line holding a single `;`. */
+  def concatenated(files: Seq[Path]): Array[Byte] = Array.concat(files.map(Files.readAllBytes(_) ++ separator)*)
+
+  private val separator = "\n;\n".getBytes(UTF_8)
 
   /** Writes `content` to `file` unless the file already has it, so that unchanged outputs keep their timestamps. */
   def writeIfChanged(file: Path, content: Array[Byte]): Either[String, Path] =

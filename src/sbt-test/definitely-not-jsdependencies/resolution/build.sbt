@@ -8,7 +8,7 @@ def packageBoth(project: Project): Project = project.settings(
     Def.sequential(Compile / packageJSDependencies, Compile / packageMinifiedJSDependencies).value
     val converter = fileConverter.value
     val dependencies = (Compile / resolvedJSDependencies).value
-    def content(paths: Seq[java.nio.file.Path]) = paths.map(path => IO.read(path.toFile) + "\n").mkString
+    def content(paths: Seq[java.nio.file.Path]) = paths.map(path => IO.read(path.toFile) + "\n;\n").mkString
     def output(path: xsbti.VirtualFileRef) = IO.read(converter.toPath(path).toFile)
 
     assert(output((Compile / packageJSDependencies / artifactPath).value) == content(dependencies.map(_.lib)))

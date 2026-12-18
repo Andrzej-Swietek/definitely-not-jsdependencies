@@ -48,11 +48,19 @@ class LibraryFilesSpec extends AnyWordSpec with Matchers with EitherValues:
   }
 
   "LibraryFiles" should {
-    "end every concatenated file with a newline" in withDirectory { root =>
-      val files = Seq(file(root.resolve("a.js"), "a"), file(root.resolve("b.js"), "b\n"))
+    "end every concatenated file with a semicolon line, so that the next file cannot continue its last expression" in
+      withDirectory { root =>
+        val files = Seq(
+          file(root.resolve("plugin.min.js"), "!function(t){t.plugin=1}(window)"),
+          file(
+            root.resolve("library.min.js"),
+            "((e,t)=>{e.library=t()})(this,()=>2)\n//# sourceMappingURL=library.min.js.map",
+          ),
+        )
 
-      String(LibraryFiles.concatenated(files)) shouldBe "a\nb\n\n"
-    }
+        String(LibraryFiles.concatenated(files)) shouldBe
+          "!function(t){t.plugin=1}(window)\n;\n((e,t)=>{e.library=t()})(this,()=>2)\n//# sourceMappingURL=library.min.js.map\n;\n"
+      }
 
     "leave a file with the same content untouched" in withDirectory { root =>
       val output = file(root.resolve("out/app-jsdeps.js"), "same")

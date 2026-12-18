@@ -6,6 +6,8 @@ dependency order and packaged into one file. A Scala 3 rewrite of
 official Scala.js project.
 
 Like the original, it follows the "script style" of JavaScript dependencies: libraries are concatenated, not bundled.
+Each file is followed by a line holding a single `;`, so a minified file without a final semicolon cannot turn the
+next file into a function call.
 New projects are usually better served by npm and a bundler.
 
 ## Setup
