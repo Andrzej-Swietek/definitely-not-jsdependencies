@@ -14,7 +14,7 @@ enum JSModuleID:
   def dependency: JSDependency
 
   def configurations: Option[String] = this match
-    case InJar(module, _)           => module.configurations
+    case InJar(module, _) => module.configurations
     case Provided(_, configuration) => configuration
 
   /** Loads this file after the files with the given resource names. */
@@ -38,10 +38,10 @@ enum JSModuleID:
     require(configuration.trim.nonEmpty, "Configurations cannot be empty")
     this match
       case InJar(module, declared) => InJar(module.withConfigurations(Some(configuration)), declared)
-      case Provided(declared, _)   => Provided(declared, Some(configuration))
+      case Provided(declared, _) => Provided(declared, Some(configuration))
 
   private def withDependency(update: JSDependency => JSDependency): JSModuleID = this match
-    case InJar(module, declared)           => InJar(module, update(declared))
+    case InJar(module, declared) => InJar(module, update(declared))
     case Provided(declared, configuration) => Provided(update(declared), configuration)
 
 object JSModuleID:

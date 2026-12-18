@@ -26,7 +26,7 @@ private[jsdependencies] object ClasspathScanner:
     Either.cond(problems.isEmpty, contents.foldLeft(ClasspathContents(Nil, Nil))(_ ++ _), problems.mkString("\n"))
 
   private def scanEntry(entry: Path): Try[ClasspathContents] = entry match
-    case directory if Files.isDirectory(directory)        => scanDirectory(directory)
+    case directory if Files.isDirectory(directory) => scanDirectory(directory)
     case jar if jar.getFileName.toString.endsWith(".jar") => scanJar(jar)
     case _ => Failure(IllegalArgumentException("it is neither a directory nor a jar"))
 

@@ -92,7 +92,7 @@ object JSDependenciesPlugin extends AutoPlugin:
       val dependencies = resolvedJSDependencies.value
       val scripts = jsEnv.value match
         case _: NodeJSEnv => requireScripts(dependencies, streams.value.cacheDirectory.toPath).orFail
-        case _            => dependencies.map(_.lib)
+        case _ => dependencies.map(_.lib)
       scripts.map(Input.Script(_)) ++ jsEnvInput.value
     },
   )

@@ -44,7 +44,7 @@ enum ResolutionError:
         .mkString
     case ConflictingCommonJSNames(libraries) => libraries.map(describe).mkString("CommonJSName conflicts in:\n", "", "")
     case ConflictingMinifiedFiles(libraries) => libraries.map(describe).mkString("Minified JS conflicts in:\n", "", "")
-    case Cycle(libraries)                    =>
+    case Cycle(libraries) =>
       libraries
         .map(library =>
           libraries

@@ -14,7 +14,7 @@ private[jsdependencies] object LibraryFiles:
    * identical copy is already there.
    */
   def materialize(library: NativeLibrary, directory: Path): Either[String, Path] = library.location match
-    case LibraryLocation.InDirectory(file)     => Right(file)
+    case LibraryLocation.InDirectory(file) => Right(file)
     case LibraryLocation.InJar(jar, entryName) =>
       val target = directory.resolve(jarDirectoryName(jar)).resolve(entryName)
       Using(ZipFile(jar.toFile)) { zip =>
