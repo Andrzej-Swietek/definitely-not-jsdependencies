@@ -1,0 +1,4 @@
+> jsDependenciesTest/checkResolution
+> jsDependenciesTest/checkPackages
+> jsNoDependenciesTest/checkPackages
+-> jsAmbiguousTest/Compile/resolvedJSDependencies

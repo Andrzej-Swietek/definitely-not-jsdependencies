@@ -1,0 +1,23 @@
+> packageJSDependencies
+$ must-mirror out/deps.js expected/a.js
+
+> set jsDependencies += ProvidedJS / "js/b.js"
+> packageJSDependencies
+$ must-mirror out/deps.js expected/a-and-b.js
+
+$ copy-file changes/a.js src/main/resources/js/a.js
+> packageJSDependencies
+$ must-mirror out/deps.js expected/changed-a-and-b.js
+
+$ delete out/deps.js
+> packageJSDependencies
+$ must-mirror out/deps.js expected/changed-a-and-b.js
+
+$ delete out/deps.js
+> fastOptJS
+$ exists out/deps.js
+
+$ delete out/deps.js
+> set Compile / packageJSDependencies / skip := true
+> packageJSDependencies
+$ absent out/deps.js
